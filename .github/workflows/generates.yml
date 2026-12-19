@@ -2,21 +2,28 @@ name: generate animation
 
 on:
   # run automatically every 6 hours
-  #schedule:
-  #  - cron: "0 */6 * * *"
+  schedule:
+    - cron: "0 */6 * * *"
 
   # allows to manually run the job at any time
-  #workflow_dispatch:
+  workflow_dispatch:
 
   # run on every push on the master branch
   push:
     branches:
       - master
 
+concurrency:
+  group: generate-animation
+  cancel-in-progress: true
+
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
+    permissions:
+      contents: write
 
     steps:
       # generates a snake game from a github user (<github_user_name>) contributions graph, output a svg animation at <svg_out_path>
