@@ -1,6 +1,9 @@
 name: Update README cards
 
 on:
+  push:
+    branches:
+      - master
   schedule:
     # 每天 UTC 03:00 / 北京时间 11:00 自动更新
     - cron: "0 3 * * *"
